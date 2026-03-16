@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Czz Panel By Mafi Nabil</title>
+    <style>
+        /* CSS Property setup for Count Animation (No JS) */
+        @property --active-count {
+            syntax: '<integer>';
+            initial-value: 0;
+            inherits: false;
+        }
+
+        @property --total-count {
+            syntax: '<integer>';
+            initial-value: 0;
+            inherits: false;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* -----------------------------------------
+           DENSE MATRIX BACKGROUND (50+ COLUMNS)
+        ------------------------------------------ */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.3;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .matrix-column {
+            color: #ff0000;
+            font-size: 10px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            white-space: nowrap;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px #ff0000;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Speed variations for 50 columns */
+        .matrix-column:nth-child(odd) { animation-duration: 6s; }
+        .matrix-column:nth-child(even) { animation-duration: 10s; }
+        .matrix-column:nth-child(3n) { animation-duration: 8s; animation-delay: -2s; }
+        .matrix-column:nth-child(5n) { animation-duration: 15s; animation-delay: -5s; }
+
+        /* -----------------------------------------
+           MAIN CONTENT
+        ------------------------------------------ */
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 50px 15px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: #ff0000;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .whatsapp {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .promo {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        /* -----------------------------------------
+           NUMBER COUNT ANIMATION (Hacker Style)
+        ------------------------------------------ */
+        .stats-wrapper {
+            background: rgba(20, 0, 0, 0.6);
+            border: 1px dashed #ff0000;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #fff;
+        }
+
+        /* Count Animation Logic */
+        .count-active::after {
+            content: counter(active-val) "+";
+            counter-reset: active-val var(--active-count);
+            animation: count-up-active 3s forwards ease-out;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .count-total::after {
+            content: counter(total-val) "+";
+            counter-reset: total-val var(--total-count);
+            animation: count-up-total 3s forwards ease-out;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        @keyframes count-up-active {
+            from { --active-count: 0; }
+            to { --active-count: 241; }
+        }
+
+        @keyframes count-up-total {
+            from { --total-count: 0; }
+            to { --total-count: 980; }
+        }
+
+        /* -----------------------------------------
+           FEATURES & REVIEWS
+        ------------------------------------------ */
+        .feature-box {
+            border: 2px solid #ff0000;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 15px #ff0000;
+            text-align: center;
+        }
+
+        .feature-box h3 { color: #ff0000; text-transform: uppercase; margin-bottom: 10px; }
+        .feature-box p { font-size: 0.9rem; color: #ddd; }
+
+        .review-header { color: #ff0000; font-size: 2rem; margin-top: 50px; text-shadow: 0 0 10px #ff0000; }
+        .review-link { background: #ff0000; color: #fff; padding: 10px 20px; display: inline-block; margin: 20px 0; font-weight: bold; text-decoration: none; border-radius: 5px; box-shadow: 0 0 15px #ff0000; }
+
+        .review-list { text-align: left; }
+        .review-item { border-left: 3px solid #ff0000; background: rgba(15, 0, 0, 0.9); padding: 12px; margin-bottom: 10px; font-size: 0.9rem; }
+        .reviewer { color: #ff3333; font-weight: bold; }
+        .comment { color: #00ff41; }
+
+        @media (max-width: 480px) {
+            .main-title { font-size: 2.2rem; }
+            .stat-text { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dense Matrix Background (50 Columns) -->
+    <div class="matrix-bg">
+        <!-- 50 columns with random binary strings -->
+        <script>
+            for (let i = 0; i < 55; i++) {
+                let bin = "";
+                for (let j = 0; j < 40; j++) bin += Math.round(Math.random());
+                document.write(`<div class="matrix-column">${bin}${bin}${bin}</div>`);
+            }
+        </script>
+        <noscript>
+            <div class="matrix-column">101010110101010101101010110101010101101010</div>
+            <div class="matrix-column">011010101101010110101011010101101010110101</div>
+            <!-- ... repeated columns ... -->
+        </noscript>
+    </div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <h1 class="main-title">Czz Panel<br>chudling pong </h1>
+        <p class="subtitle">Free Fire VIP Panel - Headshot & Location Tools</p>
+        <span class="whatsapp">Whatsapp 013903754289 </span>
+        <p class="promo">Experience our 100% anti-ban VIP panel – download now and unlock the ultimate features!</p>
+
+        <!-- Stats with Count-Up Animation -->
+        <div class="stats-wrapper">
+            <div class="stat-text">Active users: <span class="count-active"></span></div>
+            <div class="stat-text">Total Users: <span class="count-total"></span></div>
+        </div>
+
+        <!-- Features -->
+        <div class="feature-box">
+            <h3>One Tap Headshot Feature</h3>
+            <p>You can adjust this feature between 0% to 100%. The higher the percentage, the more headshots will happen.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Drag Headshot Feature</h3>
+            <p>You can adjust this feature between 0% to 100%. The higher the percentage, the more headshots will happen.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Location On</h3>
+            <p>Enable this feature to track the location of any enemy instantly.</p>
+        </div>
+
+        <!-- Reviews -->
+        <h2 class="review-header">ইউজার রিভিউ লাস্ট9999 টি</h2>
+        <a href="#" class="review-link">রিভিউ করুন</a>
+
+        <div class="review-list">
+            <div class="review-item"><span class="reviewer">Rahim:</span> <span class="comment">আজ দুই মাস ধরে এই প্যানেল্টি ব্যবহার করছি, আলহামদুলিল্লাহ সেইরকম হেডশট লাগে।</span></div>
+            <div class="review-item"><span class="reviewer">Karim:</span> <span class="comment">এই প্যানেল আসলেই পুরোপুরি এন্টি-ব্যান, মজা করে খেলতেছি অনেকদিন ধরে।</span></div>
+            <div class="review-item"><span class="reviewer">Hasan:</span> <span class="comment">ধন্যবাদ ভাই, এমন ভালো একটা প্যানেল দেওয়ার জন্য এত কম টাকায়!</span></div>
+            <div class="review-item"><span class="reviewer">Rafi:</span> <span class="comment">একদম পারফেক্ট কাজ করছে, হেডশট আর লোকেশন দুইটাই অসাধারণ।</span></div>
+            <div class="review-item"><span class="reviewer">Sohan:</span> <span class="comment">একাউন্ট ক্রিয়েট করার পর থেকে একদম স্মুথলি খেলতেছি, একটুও সমস্যা নেই।</span></div>
+            <div class="review-item"><span class="reviewer">Imran:</span> <span class="comment">আপডেট হওয়ার পর মাত্র এক ঘন্টার মধ্যেই নতুন ফিচার চালু পেয়ে গেছি!</span></div>
+            <div class="review-item"><span class="reviewer">Nazmul:</span> <span class="comment">ভাই হেডশটের একদম আলাদা লেভেল, গেমটা নতুন করে খেলতে ইচ্ছা করে।</span></div>
+            <div class="review-item"><span class="reviewer">Shakil:</span> <span class="comment">লোকেশন ফিচার এতটাই একুরেট যে স্কোয়াড সবসময় এগিয়ে থাকে।</span></div>
+        </div>
+
+        <footer style="margin-top: 50px; opacity: 0.3; font-size: 0.7rem;">
+            &copy; 2024 Czz Panel Secure Access
+        </footer>
+
+    </div>
+
+</body>
+</html>
